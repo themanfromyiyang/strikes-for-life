@@ -1,205 +1,205 @@
-# Football Team Mini Program Pixel Design
+# 橄榄球队管理小程序像素风设计规格
 
-## Goal
+## 目标
 
-Build a high-fidelity web prototype for an American football team management WeChat mini program. The product helps players handle leave requests and check-ins, while helping admins confirm real attendance and track water-crate penalties for unexcused absences.
+制作一个高完成度的网页原型，用来模拟橄榄球队管理微信小程序。这个产品主要帮助队员完成请假和签到，也帮助管理员在训练后确认真实出勤，并记录未请假缺勤产生的“一箱水”处罚。
 
-The prototype should feel like a unified team product, not a generic dashboard. The visual identity follows the team's pixelized logo direction: deep-blue football player silhouettes, warm off-white surfaces, crisp pixel edges, and restrained athletic accents.
+原型应该像一个完整的球队产品，而不是普通后台模板。整体视觉以球队 logo 像素化后的方向为基准：深蓝橄榄球员剪影、暖白底色、清晰像素边缘，以及少量运动感点缀。
 
-## Scope
+## 范围
 
-The prototype covers these core flows:
+原型覆盖以下核心流程：
 
-- Player home for the weekly Sunday major training.
-- Automatic leave request before training.
-- Location check-in that records "arrived, pending confirmation."
-- Admin confirmation of effective attendance after training.
-- Separate attendance stats: total attendance, major-training attendance, and small-training attendance.
-- Admin-created small training sessions for non-Sunday sessions.
-- Automatic water-crate penalty for players who did not request leave and were not confirmed as effectively attended.
-- Public team water board with pixel wanted-notice treatment.
-- Admin settlement actions for water penalties.
-- Invite/QR join flow at concept level: players apply, admin confirms membership.
+- 队员首页展示每周日固定大训练。
+- 训练前自动通过请假。
+- 定位签到只记录“已到场，待管理员确认”。
+- 训练后管理员确认有效出勤。
+- 出勤统计分为总出勤、大训练出勤、小训练出勤。
+- 管理员可以创建非周日的小训练。
+- 未请假且未被确认有效出勤的队员，自动生成“一箱水”处罚。
+- 全队可见欠水榜，并使用像素通缉令效果展示。
+- 管理员可以核销或免除罚水记录。
+- 入队流程以概念展示为主：队员通过邀请码/二维码申请，管理员确认入队。
 
-Out of scope for the prototype:
+原型暂不包含：
 
-- Real WeChat authentication.
-- Real GPS SDK integration.
-- Real backend persistence.
-- Payment or purchase tracking.
-- Push notifications.
-- Full role-based security implementation.
+- 真实微信登录。
+- 真实 GPS SDK 接入。
+- 真实后端数据存储。
+- 支付或实际采购记录。
+- 消息推送。
+- 完整的角色权限安全实现。
 
-## Product Rules
+## 产品规则
 
-The weekly major training is fixed on Sunday. Admins can create additional small training sessions.
+每周日固定有一场大训练。管理员可以额外创建日常小训练。
 
-Leave requests are automatically approved. The main purpose is to prevent players from skipping training without notice, not to run an approval workflow.
+请假自动通过。这个功能的主要目的不是做复杂审批，而是避免队员不请假就缺席训练。
 
-Location check-in does not count as attendance by itself. It only changes a player's training state to "arrived, pending confirmation."
+定位签到不直接等于出勤。签到只会把队员本场训练状态改为“已到场，待确认”。
 
-After training, an admin reviews the session roster and confirms effective attendance. Only confirmed effective attendance counts toward stats.
+训练结束后，管理员查看本场训练名单并确认有效出勤。只有被管理员确认的有效出勤，才会计入统计。
 
-When a session is settled, players who have neither approved leave nor confirmed effective attendance receive one water-crate penalty.
+训练结算时，既没有请假、也没有被确认有效出勤的队员，会自动生成一条“一箱水”处罚记录。
 
-Water penalties are visible to the team through a public water board and pixel wanted-notice treatment. Only admins can settle, waive, or otherwise update penalty state.
+罚水记录对全队可见，通过欠水榜和像素通缉令呈现。只有管理员可以核销、免除或修改处罚状态。
 
-## Core States
+## 核心状态
 
-Training session:
+训练状态：
 
-- Upcoming
-- Check-in open
-- Awaiting admin confirmation
-- Settled
+- 未开始
+- 签到开放中
+- 待管理员确认
+- 已结算
 
-Player session record:
+队员单场训练状态：
 
-- Not responded
-- Leave approved
-- Arrived pending confirmation
-- Effective attendance
-- Absent without leave
+- 未响应
+- 已请假
+- 已到场，待确认
+- 有效出勤
+- 未请假缺勤
 
-Water penalty:
+罚水状态：
 
-- Owed
-- Settled
-- Waived
+- 待补交
+- 已核销
+- 已免除
 
-## Screens
+## 页面设计
 
-### Player Home
+### 队员首页
 
-The first screen is the usable mini-program home, not a landing page. It shows the next Sunday major training, current status, and primary actions:
+第一个页面就是可用的小程序首页，而不是宣传落地页。首页展示下一场周日大训练、当前个人状态，以及主要操作：
 
-- Request leave
-- Location check-in
-- View my stats
-- View water board
+- 请假
+- 定位签到
+- 查看我的统计
+- 查看欠水榜
 
-The home also shows a compact team reservoir summary, such as current owed crates for the week.
+首页还需要展示一个紧凑的“队伍水库”摘要，例如本周当前待补交水箱数。
 
-### My Stats
+### 我的统计
 
-The player stats screen shows:
+队员统计页展示：
 
-- Total attendance
-- Major-training attendance
-- Small-training attendance
-- Recent session history
-- Current owed water crates, if any
+- 总出勤
+- 大训练出勤
+- 小训练出勤
+- 最近训练记录
+- 当前欠水记录
 
-Water crate icons remain attached to the player's record while penalties are owed.
+当队员还有待补交罚水时，个人记录上继续挂一箱水 icon。
 
-### Water Board
+### 欠水榜
 
-The water board is public to team members. It contains:
+欠水榜对队内成员公开。页面包含：
 
-- Pixel wanted-notice feature card for new unexcused absences.
-- Team reservoir count.
-- Player list with owed crate icons.
-- Settled state shown clearly, without deleting history.
+- 新增未请假缺勤的像素通缉令卡片。
+- 队伍水库总数。
+- 挂有水箱 icon 的队员列表。
+- 已核销状态需要清楚保留，不直接删除历史。
 
-The tone should be humorous and theatrical, but not mean-spirited.
+欠水榜的语气应该有队内梗和戏剧感，但不能显得刻薄。
 
-### Admin Training Console
+### 管理员训练台
 
-Admins can:
+管理员可以：
 
-- View the Sunday major training.
-- Create a small training.
-- See leave, arrived pending confirmation, and missing players.
-- Batch confirm effective attendance.
-- Mark a checked-in player as not effectively attended if needed.
-- Settle the session and generate water penalties.
+- 查看周日大训练。
+- 创建小训练。
+- 查看已请假、已到场待确认、未响应队员。
+- 批量确认有效出勤。
+- 将已签到队员标记为未有效出勤。
+- 结算训练并生成罚水记录。
 
-### Admin Water Console
+### 管理员罚水台
 
-Admins can:
+管理员可以：
 
-- View all owed crates.
-- Set a penalty as settled.
-- Waive a penalty.
-- See penalty history by player.
+- 查看全部待补交水箱。
+- 将罚水记录标记为已核销。
+- 将罚水记录标记为已免除。
+- 查看队员罚水历史。
 
-## Visual Direction
+## 视觉方向
 
-The entire prototype uses one unified pixel sports identity based on the team logo.
+整个原型使用一套统一的像素运动视觉，基于球队 logo 的像素化方向展开。
 
-Core style:
+核心风格：
 
-- Deep-blue football player silhouette language.
-- Warm off-white background.
-- Square pixel edges and stepped corners.
-- Clean sports HUD structure.
-- Small field-line and pixel-grid details.
-- Fewer decorative elements on admin pages.
-- More theatrical poster treatment only on water penalties.
+- 深蓝橄榄球员剪影语言。
+- 暖白底色。
+- 方正像素边缘和阶梯式拐角。
+- 清晰的运动 HUD 信息结构。
+- 少量球场线、像素网格和点阵细节。
+- 管理员页面更克制，减少装饰。
+- 罚水页面可以更戏剧，但仍使用同一套配色和图形语言。
 
-Palette:
+统一配色：
 
-- Warm off-white: `#F4EAD2`
-- Carbon black: `#171717`
-- Team deep blue: `#0E4694`
-- Turf green: `#237A46`
-- Scoreboard yellow: `#F5B82E`
-- Water blue: `#2AA7D8`
-- Alert red: `#D93A2E`
-- Admin dark panel: `#14211B`
+- 暖白底色：`#F4EAD2`
+- 炭黑文字/描边：`#171717`
+- 球队深蓝：`#0E4694`
+- 草地绿：`#237A46`
+- 计分牌黄：`#F5B82E`
+- 水箱蓝：`#2AA7D8`
+- 警示红：`#D93A2E`
+- 管理员深色面板：`#14211B`
 
-The app must not use separate unrelated color schemes for player, admin, and penalty pages. Differences come from proportion and emphasis, not different palettes.
+队员端、管理员端和罚水页面不能使用互不相关的配色。不同页面只通过颜色比例和强调方式区分，而不是换一整套颜色。
 
-## Logo/Icon Direction
+## Logo / 图标方向
 
-The mini-program icon should use a pixel-art conversion of the team logo's three football player silhouettes.
+小程序图标使用球队 logo 中三个橄榄球员剪影的像素化版本。
 
-Requirements:
+要求：
 
-- Remove the outer frame entirely.
-- Keep the three-player arrangement recognizable.
-- Use deep team blue as the primary silhouette color.
-- Prefer a clean warm off-white background.
-- Optional turf-green pixels can be used sparingly for brand support.
-- No text in the icon.
-- Readable at small app-icon size.
+- 去掉原 logo 外框。
+- 保留三个球员的排列和识别度。
+- 以球队深蓝作为主要剪影颜色。
+- 优先使用干净暖白背景。
+- 可以少量使用草地绿像素作为辅助，但不能抢主体。
+- 图标内不放文字。
+- 小尺寸下仍然要清楚可识别。
 
-## Frontend Prototype Approach
+## 前端原型实现方式
 
-Because there is no existing app source in the workspace, implement as a standalone frontend prototype.
+当前工作区没有已有小程序或网站源码，因此先实现一个独立网页原型。
 
-Recommended implementation:
+推荐实现：
 
-- Static HTML/CSS/JavaScript or a lightweight Vite app.
-- Mobile-first viewport sized like a WeChat mini program.
-- Interactive tabs for Player, Water Board, Admin, and Stats.
-- Mock data stored in JavaScript objects.
-- Admin actions update local mock state so flows can be demonstrated.
+- 使用静态 HTML / CSS / JavaScript，或轻量 Vite 应用。
+- 移动端优先，视口尺寸接近微信小程序。
+- 使用底部或顶部切换进入队员首页、欠水榜、管理员台、我的统计。
+- 使用 JavaScript mock 数据模拟队员、训练和罚水记录。
+- 管理员操作可以更新本地 mock 状态，方便演示完整流程。
 
-Use code-native CSS/SVG/pixel blocks for UI details. Raster image generation is only needed for logo/icon assets or optional art boards.
+UI 细节优先用 CSS、SVG 或代码生成的像素块实现。只有 logo / 图标资产或美术方向图需要使用位图生成。
 
-## Error And Empty States
+## 异常与空状态
 
-The prototype should include clear states for:
+原型需要包含以下状态：
 
-- No upcoming small training.
-- Already requested leave.
-- Check-in outside allowed window or area, represented as a UI state only.
-- Admin settlement already completed.
-- No owed water crates.
+- 暂无小训练。
+- 已经请假。
+- 签到不在开放时间或不在场地范围内，此处只做 UI 状态展示。
+- 本场训练已经结算。
+- 当前没有待补交水箱。
 
-## Verification
+## 验证要求
 
-Before delivery:
+交付前需要检查：
 
-- Run the local prototype.
-- Inspect desktop and mobile-sized views.
-- Verify text fits inside buttons and cards.
-- Verify the main flows update visible state:
-  - request leave
-  - check in
-  - admin confirm attendance
-  - settle session
-  - generate and settle water penalty
-- Check that the palette remains unified across all screens.
+- 本地原型可以正常运行。
+- 桌面和移动端尺寸下界面都能正常显示。
+- 按钮和卡片内文字不溢出。
+- 主要流程能更新可见状态：
+  - 请假
+  - 定位签到
+  - 管理员确认有效出勤
+  - 结算训练
+  - 生成并核销罚水记录
+- 全站配色保持统一。
 
