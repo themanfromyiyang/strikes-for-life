@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Strikes For Life 球队管理原型</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="stage">
+      <section class="phone-shell" aria-label="橄榄球队管理小程序原型">
+        <header class="app-header">
+          <div class="brand-lockup">
+            <img src="assets/team-pixel-logo.png" alt="球队像素 logo" class="brand-logo" />
+            <div>
+              <p class="eyebrow">TONGJI WEEK 6</p>
+              <h1>Strikes For Life</h1>
+            </div>
+          </div>
+          <button class="icon-button" type="button" aria-label="切换管理员视图" data-action="go-admin">
+            <span class="pixel-lock"></span>
+          </button>
+        </header>
+
+        <div class="status-strip" id="statusStrip"></div>
+
+        <section class="screen is-active" data-screen="home" aria-label="队员首页">
+          <div class="hero-panel">
+            <div class="hero-copy">
+              <p class="eyebrow">下一场大训练</p>
+              <h2 id="heroTitle">教学周周日训练</h2>
+              <p id="heroMeta" class="muted">同济大学四平校区 · 06月07日 09:00</p>
+            </div>
+            <div class="countdown-tile">
+              <span id="weekLabel">第 6 周</span>
+              <strong id="daysLeft">03</strong>
+              <small>days</small>
+            </div>
+          </div>
+
+          <div class="state-card" id="myStateCard"></div>
+
+          <div class="action-grid">
+            <button class="pixel-action primary" type="button" data-action="request-leave">
+              <span class="action-icon leave-icon"></span>
+              <span>训练请假</span>
+            </button>
+            <button class="pixel-action" type="button" data-action="check-in">
+              <span class="action-icon pin-icon"></span>
+              <span>定位签到</span>
+            </button>
+          </div>
+
+          <div class="section-title">
+            <h3>队伍水库</h3>
+            <span id="waterSummary">待补交 0 箱</span>
+          </div>
+          <div class="reservoir" id="reservoirHome"></div>
+
+          <div class="section-title">
+            <h3>本场概览</h3>
+            <span>实时状态</span>
+          </div>
+          <div class="mini-scoreboard" id="sessionOverview"></div>
+        </section>
+
+        <section class="screen" data-screen="calendar" aria-label="训练日历">
+          <div class="section-title top">
+            <div>
+              <p class="eyebrow">同济教学周</p>
+              <h2>训练日历</h2>
+            </div>
+            <span class="tag">2026.06</span>
+          </div>
+          <div class="calendar-panel">
+            <div class="calendar-weekdays">
+              <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
+            </div>
+            <div class="calendar-grid" id="calendarGrid"></div>
+          </div>
+          <div class="legend">
+            <span><i class="legend-dot major"></i>大训练</span>
+            <span><i class="legend-dot small"></i>小训练</span>
+            <span><i class="legend-dot break"></i>假期/非教学周</span>
+          </div>
+          <div class="day-detail" id="dayDetail"></div>
+        </section>
+
+        <section class="screen" data-screen="water" aria-label="欠水榜">
+          <div class="wanted-card" id="wantedCard"></div>
+          <div class="section-title">
+            <h3>欠水榜</h3>
+            <span id="waterBoardCount">0 箱待补交</span>
+          </div>
+          <div class="water-list" id="waterList"></div>
+        </section>
+
+        <section class="screen" data-screen="admin" aria-label="管理员台">
+          <div class="section-title top">
+            <div>
+              <p class="eyebrow">ADMIN CONSOLE</p>
+              <h2>训练确认台</h2>
+            </div>
+            <button class="mini-button" type="button" data-action="create-small">创建小训练</button>
+          </div>
+
+          <div class="admin-panel calendar-config">
+            <div>
+              <p class="eyebrow">校历设置</p>
+              <h3>2026 春季学期</h3>
+              <p class="muted">03月02日 - 07月05日 · 寒暑假不生成大训练</p>
+            </div>
+            <button class="mini-button dark" type="button" data-action="toggle-break">模拟假期周</button>
+          </div>
+
+          <div class="admin-panel">
+            <div class="section-title compact">
+              <h3>待确认名单</h3>
+              <span id="pendingCount">0 人待确认</span>
+            </div>
+            <div class="roster-list" id="rosterList"></div>
+            <div class="admin-actions">
+              <button class="pixel-action" type="button" data-action="confirm-all">批量确认到场</button>
+              <button class="pixel-action danger" type="button" data-action="settle-session">结算并生成罚水</button>
+            </div>
+          </div>
+
+          <div class="admin-panel">
+            <div class="section-title compact">
+              <h3>罚水核销</h3>
+              <span>管理员操作</span>
+            </div>
+            <div id="adminWaterList"></div>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="stats" aria-label="我的统计">
+          <div class="profile-card">
+            <div class="avatar-pixel">QB</div>
+            <div>
+              <p class="eyebrow">我的记录</p>
+              <h2>陈宇</h2>
+              <p class="muted" id="profilePenalty">当前无待补交水箱</p>
+            </div>
+          </div>
+          <div class="stats-grid" id="statsGrid"></div>
+          <div class="section-title">
+            <h3>最近训练</h3>
+            <span>有效出勤口径</span>
+          </div>
+          <div class="history-list" id="historyList"></div>
+        </section>
+
+        <nav class="bottom-nav" aria-label="小程序页面导航">
+          <button class="nav-item is-active" type="button" data-nav="home"><span class="nav-pixel home"></span>首页</button>
+          <button class="nav-item" type="button" data-nav="calendar"><span class="nav-pixel calendar"></span>日历</button>
+          <button class="nav-item" type="button" data-nav="water"><span class="nav-pixel water"></span>欠水</button>
+          <button class="nav-item" type="button" data-nav="admin"><span class="nav-pixel admin"></span>管理</button>
+          <button class="nav-item" type="button" data-nav="stats"><span class="nav-pixel stats"></span>统计</button>
+        </nav>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
