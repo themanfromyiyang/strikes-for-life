@@ -1,17 +1,18 @@
 :root {
-  --paper: #f4ead2;
-  --paper-2: #fff8e8;
-  --ink: #171717;
-  --blue: #0e4694;
-  --green: #237a46;
+  --paper: #f6ecd2;
+  --paper-2: #fff7df;
+  --ink: #12315c;
+  --blue: #06469a;
+  --blue-2: #0a62c6;
+  --green: #278144;
   --yellow: #f5b82e;
   --water: #2aa7d8;
   --red: #d93a2e;
-  --admin: #14211b;
-  --muted: #6f664f;
-  --line: 3px solid var(--ink);
-  --shadow: 6px 6px 0 var(--ink);
-  --pixel: 0 0 0 2px var(--ink), 4px 4px 0 var(--ink);
+  --admin: #0d261b;
+  --muted: #6f684f;
+  --line: 2px solid rgba(6, 70, 154, .82);
+  --shadow: 0 0 0 2px rgba(255, 247, 223, .9), 7px 7px 0 rgba(6, 70, 154, .24);
+  --pixel: 0 0 0 2px rgba(6, 70, 154, .72), 4px 4px 0 rgba(6, 70, 154, .18);
 }
 
 * {
@@ -23,12 +24,13 @@ body {
   min-height: 100vh;
   color: var(--ink);
   background:
-    linear-gradient(90deg, rgba(23, 23, 23, .05) 1px, transparent 1px),
-    linear-gradient(rgba(23, 23, 23, .05) 1px, transparent 1px),
-    radial-gradient(circle at 25% 15%, rgba(42, 167, 216, .16), transparent 34%),
-    radial-gradient(circle at 80% 18%, rgba(245, 184, 46, .18), transparent 32%),
+    radial-gradient(circle at 50% 28%, rgba(255, 255, 255, .95), rgba(255, 247, 223, .58) 35%, transparent 62%),
+    linear-gradient(90deg, rgba(6, 70, 154, .035) 1px, transparent 1px),
+    linear-gradient(rgba(6, 70, 154, .035) 1px, transparent 1px),
+    radial-gradient(circle at 24% 88%, rgba(39, 129, 68, .14), transparent 22%),
+    radial-gradient(circle at 78% 12%, rgba(10, 98, 198, .12), transparent 28%),
     var(--paper);
-  background-size: 18px 18px, 18px 18px, auto, auto, auto;
+  background-size: auto, 16px 16px, 16px 16px, auto, auto, auto;
   font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
 }
 
@@ -57,11 +59,12 @@ button {
   display: flex;
   flex-direction: column;
   background:
-    linear-gradient(135deg, rgba(255, 255, 255, .55), transparent 42%),
+    radial-gradient(circle at 50% 16%, rgba(255, 255, 255, .9), transparent 38%),
+    linear-gradient(180deg, rgba(255, 255, 255, .5), rgba(246, 236, 210, .2) 45%),
     var(--paper);
-  border: var(--line);
+  border: 2px solid rgba(6, 70, 154, .72);
   border-radius: 8px;
-  box-shadow: 10px 10px 0 var(--ink);
+  box-shadow: 0 18px 55px rgba(18, 49, 92, .22), 0 0 0 8px rgba(255, 247, 223, .62);
 }
 
 .phone-shell::before {
@@ -70,10 +73,11 @@ button {
   inset: 0;
   pointer-events: none;
   background-image:
-    linear-gradient(45deg, rgba(14, 70, 148, .05) 25%, transparent 25%),
-    linear-gradient(-45deg, rgba(14, 70, 148, .05) 25%, transparent 25%);
-  background-size: 16px 16px;
-  opacity: .55;
+    linear-gradient(45deg, rgba(6, 70, 154, .04) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(6, 70, 154, .04) 25%, transparent 25%),
+    linear-gradient(90deg, transparent 0 calc(100% - 8px), rgba(39, 129, 68, .1) calc(100% - 8px));
+  background-size: 18px 18px, 18px 18px, 100% 100%;
+  opacity: .78;
 }
 
 .app-header,
@@ -89,8 +93,10 @@ button {
   align-items: center;
   justify-content: space-between;
   padding: 16px 16px 10px;
-  border-bottom: 3px solid var(--ink);
-  background: var(--paper-2);
+  border-bottom: 2px solid rgba(6, 70, 154, .75);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .82), rgba(255, 247, 223, .92)),
+    var(--paper-2);
 }
 
 .brand-lockup {
@@ -103,10 +109,10 @@ button {
   width: 66px;
   height: 66px;
   object-fit: cover;
-  border: 3px solid var(--ink);
-  background: var(--paper);
+  border: 2px solid rgba(6, 70, 154, .75);
+  background: #fff9e8;
   image-rendering: auto;
-  box-shadow: 4px 4px 0 var(--blue);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, .7), 5px 5px 0 rgba(6, 70, 154, .22);
 }
 
 .eyebrow {
@@ -153,10 +159,10 @@ h3 {
 
 .icon-button,
 .mini-button {
-  border: 3px solid var(--ink);
+  border: 2px solid rgba(18, 49, 92, .9);
   color: var(--ink);
   background: var(--yellow);
-  box-shadow: 4px 4px 0 var(--ink);
+  box-shadow: 4px 4px 0 rgba(6, 70, 154, .26);
 }
 
 .icon-button {
@@ -192,16 +198,19 @@ h3 {
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
   padding: 10px 12px;
-  background: var(--blue);
+  background:
+    linear-gradient(135deg, var(--blue), var(--blue-2)),
+    var(--blue);
   color: var(--paper-2);
-  border-bottom: 3px solid var(--ink);
+  border-bottom: 2px solid rgba(18, 49, 92, .72);
 }
 
 .status-chip {
   min-width: 0;
   padding: 8px;
-  background: rgba(244, 234, 210, .12);
-  border: 2px solid rgba(244, 234, 210, .65);
+  background: rgba(255, 247, 223, .14);
+  border: 2px solid rgba(255, 247, 223, .62);
+  box-shadow: inset 0 0 14px rgba(255, 255, 255, .1);
 }
 
 .status-chip strong {
@@ -241,6 +250,8 @@ h3 {
 }
 
 .hero-panel {
+  position: relative;
+  overflow: hidden;
   display: grid;
   grid-template-columns: 1fr 98px;
   gap: 12px;
@@ -248,8 +259,28 @@ h3 {
   margin-bottom: 16px;
   padding: 14px;
   background:
-    linear-gradient(90deg, rgba(35, 122, 70, .12), transparent),
+    radial-gradient(circle at 24% 18%, rgba(255, 255, 255, .9), transparent 38%),
+    linear-gradient(90deg, rgba(6, 70, 154, .12), transparent 55%),
+    linear-gradient(0deg, rgba(39, 129, 68, .1), transparent 26%),
     var(--paper-2);
+}
+
+.hero-panel::after {
+  content: "";
+  position: absolute;
+  right: -42px;
+  bottom: -58px;
+  width: 210px;
+  height: 210px;
+  background: url("assets/team-pixel-logo.png") center / contain no-repeat;
+  opacity: .13;
+  pointer-events: none;
+}
+
+.hero-copy,
+.countdown-tile {
+  position: relative;
+  z-index: 1;
 }
 
 .countdown-tile {
@@ -258,8 +289,11 @@ h3 {
   padding: 8px;
   text-align: center;
   color: var(--paper-2);
-  background: var(--admin);
-  border: 3px solid var(--ink);
+  background:
+    linear-gradient(135deg, var(--admin), #0a3a29),
+    var(--admin);
+  border: 2px solid rgba(255, 247, 223, .76);
+  box-shadow: 5px 5px 0 rgba(6, 70, 154, .26);
 }
 
 .countdown-tile span,
@@ -292,7 +326,7 @@ h3 {
   align-items: center;
   min-height: 28px;
   padding: 4px 8px;
-  border: 2px solid var(--ink);
+  border: 2px solid rgba(18, 49, 92, .86);
   background: var(--yellow);
   font-size: 12px;
   font-weight: 900;
@@ -327,16 +361,20 @@ h3 {
   justify-content: center;
   gap: 9px;
   padding: 10px;
-  border: var(--line);
+  border: 2px solid rgba(18, 49, 92, .88);
   color: var(--ink);
-  background: var(--paper-2);
-  box-shadow: 5px 5px 0 var(--ink);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .58), rgba(255, 247, 223, .92)),
+    var(--paper-2);
+  box-shadow: 5px 5px 0 rgba(6, 70, 154, .24);
   font-weight: 900;
   text-align: center;
 }
 
 .pixel-action.primary {
-  background: var(--yellow);
+  background:
+    linear-gradient(180deg, #ffd968, var(--yellow)),
+    var(--yellow);
 }
 
 .pixel-action.danger {
@@ -348,8 +386,8 @@ h3 {
 .mini-button:disabled {
   cursor: not-allowed;
   color: var(--muted);
-  background: #d9d0b8;
-  box-shadow: 3px 3px 0 var(--ink);
+  background: #ded3b7;
+  box-shadow: 3px 3px 0 rgba(18, 49, 92, .22);
 }
 
 .action-icon {
@@ -361,7 +399,7 @@ h3 {
 }
 
 .leave-icon {
-  border: 3px solid var(--ink);
+  border: 2px solid rgba(18, 49, 92, .9);
   background: linear-gradient(var(--blue), var(--blue)) 50% 50% / 12px 12px no-repeat, var(--paper);
 }
 
@@ -409,9 +447,11 @@ h3 {
   position: relative;
   display: grid;
   place-items: center;
-  border: 3px solid var(--ink);
-  background: var(--water);
-  box-shadow: 4px 4px 0 var(--ink);
+  border: 2px solid rgba(18, 49, 92, .86);
+  background:
+    linear-gradient(180deg, #3fc8f2, var(--water)),
+    var(--water);
+  box-shadow: 4px 4px 0 rgba(6, 70, 154, .24);
   color: var(--paper-2);
   font-weight: 900;
 }
@@ -438,9 +478,11 @@ h3 {
 .stat-card {
   min-height: 78px;
   padding: 10px;
-  border: 3px solid var(--ink);
-  background: var(--paper-2);
-  box-shadow: 4px 4px 0 var(--ink);
+  border: 2px solid rgba(18, 49, 92, .78);
+  background:
+    radial-gradient(circle at 20% 0, rgba(255, 255, 255, .82), transparent 50%),
+    var(--paper-2);
+  box-shadow: 4px 4px 0 rgba(6, 70, 154, .2);
 }
 
 .score-tile strong,
@@ -485,11 +527,11 @@ h3 {
 .day {
   min-height: 46px;
   padding: 5px;
-  border: 2px solid var(--ink);
+  border: 2px solid rgba(18, 49, 92, .74);
   background: var(--paper);
   color: var(--ink);
   text-align: left;
-  box-shadow: 2px 2px 0 var(--ink);
+  box-shadow: 2px 2px 0 rgba(6, 70, 154, .22);
 }
 
 .day.is-muted {
@@ -513,7 +555,7 @@ h3 {
 }
 
 .day.is-selected {
-  box-shadow: 0 0 0 3px var(--yellow), 4px 4px 0 var(--ink);
+  box-shadow: 0 0 0 3px var(--yellow), 4px 4px 0 rgba(6, 70, 154, .24);
 }
 
 .day b {
@@ -540,7 +582,7 @@ h3 {
   align-items: center;
   gap: 6px;
   padding: 6px 8px;
-  border: 2px solid var(--ink);
+  border: 2px solid rgba(18, 49, 92, .74);
   background: var(--paper-2);
   font-size: 12px;
   font-weight: 900;
@@ -550,7 +592,7 @@ h3 {
   width: 12px;
   height: 12px;
   display: inline-block;
-  border: 2px solid var(--ink);
+  border: 2px solid rgba(18, 49, 92, .8);
 }
 
 .legend-dot.major {
@@ -574,7 +616,8 @@ h3 {
   overflow: hidden;
   padding: 18px;
   background:
-    repeating-linear-gradient(0deg, rgba(217, 58, 46, .08) 0 8px, transparent 8px 16px),
+    radial-gradient(circle at 20% 5%, rgba(255, 255, 255, .9), transparent 36%),
+    repeating-linear-gradient(0deg, rgba(217, 58, 46, .07) 0 8px, transparent 8px 16px),
     var(--paper-2);
 }
 
@@ -602,12 +645,15 @@ h3 {
   height: 74px;
   display: grid;
   place-items: center;
-  border: 3px solid var(--ink);
-  background: var(--blue);
+  border: 2px solid rgba(18, 49, 92, .86);
+  background:
+    radial-gradient(circle at 35% 18%, rgba(255, 255, 255, .16), transparent 28%),
+    linear-gradient(135deg, var(--blue-2), var(--blue)),
+    var(--blue);
   color: var(--paper-2);
   font-size: 28px;
   font-weight: 900;
-  box-shadow: 4px 4px 0 var(--ink);
+  box-shadow: 4px 4px 0 rgba(6, 70, 154, .26);
 }
 
 .water-list,
@@ -626,9 +672,11 @@ h3 {
   gap: 12px;
   align-items: center;
   padding: 11px;
-  border: 3px solid var(--ink);
-  background: var(--paper-2);
-  box-shadow: 4px 4px 0 var(--ink);
+  border: 2px solid rgba(18, 49, 92, .74);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .45), rgba(255, 247, 223, .88)),
+    var(--paper-2);
+  box-shadow: 4px 4px 0 rgba(6, 70, 154, .18);
 }
 
 .person-row strong,
@@ -655,9 +703,9 @@ h3 {
   width: 28px;
   height: 24px;
   display: inline-block;
-  border: 2px solid var(--ink);
-  background: var(--water);
-  box-shadow: 2px 2px 0 var(--ink);
+  border: 2px solid rgba(18, 49, 92, .82);
+  background: linear-gradient(180deg, #4ed5f6, var(--water));
+  box-shadow: 2px 2px 0 rgba(6, 70, 154, .22);
 }
 
 .mini-button {
@@ -682,7 +730,9 @@ h3 {
   grid-template-columns: 1fr auto;
   gap: 12px;
   align-items: center;
-  background: var(--admin);
+  background:
+    linear-gradient(135deg, var(--admin), #0b3a27),
+    var(--admin);
   color: var(--paper-2);
 }
 
@@ -712,9 +762,12 @@ h3 {
   display: grid;
   place-items: center;
   color: var(--paper-2);
-  background: var(--blue);
-  border: 3px solid var(--ink);
-  box-shadow: 4px 4px 0 var(--ink);
+  background:
+    radial-gradient(circle at 32% 18%, rgba(255, 255, 255, .14), transparent 28%),
+    linear-gradient(135deg, var(--blue-2), var(--blue)),
+    var(--blue);
+  border: 2px solid rgba(18, 49, 92, .86);
+  box-shadow: 4px 4px 0 rgba(6, 70, 154, .24);
   font-size: 26px;
   font-weight: 900;
 }
@@ -727,8 +780,10 @@ h3 {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 0;
-  border-top: 3px solid var(--ink);
-  background: var(--paper-2);
+  border-top: 2px solid rgba(18, 49, 92, .76);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .72), rgba(255, 247, 223, .96)),
+    var(--paper-2);
 }
 
 .nav-item {
@@ -739,7 +794,7 @@ h3 {
   gap: 4px;
   padding: 7px 2px;
   border: 0;
-  border-right: 2px solid var(--ink);
+  border-right: 2px solid rgba(18, 49, 92, .48);
   background: transparent;
   color: var(--ink);
   font-size: 11px;
@@ -758,9 +813,9 @@ h3 {
   width: 20px;
   height: 20px;
   display: block;
-  border: 2px solid var(--ink);
+  border: 2px solid rgba(18, 49, 92, .86);
   background: var(--blue);
-  box-shadow: 2px 2px 0 var(--ink);
+  box-shadow: 2px 2px 0 rgba(6, 70, 154, .22);
 }
 
 .nav-pixel.calendar {
@@ -786,9 +841,9 @@ h3 {
   z-index: 20;
   max-width: min(360px, calc(100vw - 32px));
   padding: 10px 12px;
-  border: 3px solid var(--ink);
+  border: 2px solid rgba(18, 49, 92, .86);
   background: var(--yellow);
-  box-shadow: 5px 5px 0 var(--ink);
+  box-shadow: 5px 5px 0 rgba(6, 70, 154, .25);
   font-weight: 900;
   opacity: 0;
   pointer-events: none;
